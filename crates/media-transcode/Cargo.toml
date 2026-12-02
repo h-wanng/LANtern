@@ -1,0 +1,15 @@
+[package]
+name = "media-transcode"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+media-core = { path = "../media-core" }
+protocol = { path = "../protocol" }
+tokio.workspace = true
+tokio-util.workspace = true
+uuid.workspace = true
+

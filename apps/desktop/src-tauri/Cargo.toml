@@ -1,0 +1,32 @@
+[package]
+name = "lantern-desktop"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+
+[build-dependencies]
+tauri-build = { version = "=2.4.1", features = [] }
+
+[dependencies]
+anyhow = "1"
+tauri = { version = "=2.8.5", features = ["tray-icon"] }
+tauri-plugin-dialog = "=2.4.0"
+tauri-runtime = "=2.9.2"
+tauri-runtime-wry = "=2.9.3"
+wry = "=0.53.4"
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+media-server = { path = "../../../crates/media-server" }
+media-transcode = { path = "../../../crates/media-transcode" }
+media-library = { path = "../../../crates/media-library" }
+media-probe = { path = "../../../crates/media-probe" }
+persistence = { path = "../../../crates/persistence" }
+protocol = { path = "../../../crates/protocol" }
+device-discovery = { path = "../../../crates/device-discovery" }
+serde = { version = "1", features = ["derive"] }
+uuid = { version = "1", features = ["v4"] }
+
+# macOS 27's linker can emit invalid stripped proc-macro dylibs in release builds.
+# Keep build scripts and proc macros unstripped; the application bundle remains release-built.
+[profile.release.build-override]
+strip = false
+

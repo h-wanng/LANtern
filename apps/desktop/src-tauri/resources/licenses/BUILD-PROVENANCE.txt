@@ -1,0 +1,14 @@
+FFmpeg version: 9.0.2
+FFmpeg source: https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz
+FFmpeg source SHA-256: 8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e
+x264 revision: b35605ace3ddf7c1a5d67a2eb553f034aef41d55
+x264 source: https://code.videolan.org/videolan/x264.git
+FFmpeg configure: --prefix=/Users/wang/Projects/LANtern/.build/ffmpeg-macos-arm64/prefix --arch=arm64 --cc=clang --enable-gpl --enable-libx264 --enable-static --disable-shared --disable-autodetect --disable-debug --disable-doc --disable-ffplay --disable-sdl2 --pkg-config-flags=--static --extra-cflags=-I/Users/wang/Projects/LANtern/.build/ffmpeg-macos-arm64/prefix/include --extra-ldflags=-L/Users/wang/Projects/LANtern/.build/ffmpeg-macos-arm64/prefix/lib
+
+Bundled binaries:
+1960a562ad67e142f2d88178f4b4713c4b27a2b1c964eae019f6abb698874162  /Users/wang/Projects/LANtern/apps/desktop/src-tauri/resources/ffmpeg/ffmpeg
+a083360bf1ee9d7e0aa9e85d9fbdcf6caa624c2b1caa7c804669ba7096ba7f78  /Users/wang/Projects/LANtern/apps/desktop/src-tauri/resources/ffmpeg/ffprobe
+
+Corresponding source archives:
+8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e  /Users/wang/Projects/LANtern/third_party/sources/ffmpeg-9.0.2.tar.xz
+13fd7714be5fe30a879018a1213f119b2909086b702b71ac17497c490c780bc9  /Users/wang/Projects/LANtern/third_party/sources/x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.gz

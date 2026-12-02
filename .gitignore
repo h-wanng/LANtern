@@ -1,0 +1,27 @@
+target/
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+.gradle-home/
+.pnpm-store/
+.idea/
+.gradle/
+local.properties
+*.iml
+*.log
+apps/desktop/src-tauri/gen/
+apps/tv-android/app/build/
+apps/tv-android/build/
+runtime/
+.build/
+fixtures/*.mp4
+fixtures/*.mkv
+
+# Generated/downloaded media tool artifacts. Build scripts recreate these.
+apps/desktop/src-tauri/resources/ffmpeg/ffmpeg
+apps/desktop/src-tauri/resources/ffmpeg/ffprobe
+apps/desktop/src-tauri/resources/ffmpeg/*.exe
+third_party/sources/*.tar.gz
+third_party/sources/*.tar.xz
+

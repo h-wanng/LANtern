@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.LANtern" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#63D6A0</item>
+        <item name="android:windowBackground">#101613</item>
+    </style>
+</resources>
+

@@ -1,0 +1,34 @@
+@import "../../../docs/UI/html/lantern-ui.css";
+
+html, body, #root { min-height: 100%; }
+body { overflow-x: auto; }
+.pc-shell { width: 100%; min-height: 100vh; margin: 0; overflow: visible; border: 0; border-radius: 0; }
+.pc-main { min-height: 100vh; }
+.service-state i.pending, .status-summary.pending .status-dot { background: #d29a2b; box-shadow: 0 0 0 3px rgba(210,154,43,.12); }
+.service-state i.off, .status-summary.off .status-dot { background: #9a9da3; box-shadow: 0 0 0 3px rgba(154,157,163,.12); }
+.list-row.empty-list { grid-template-columns: 38px 1fr 22px; }
+.list-row > span:nth-child(2), .device-row > span:nth-child(2) { min-width: 0; }
+.list-row small, .device-row small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.offline { color: #a43d38; font-size: 10px; font-weight: 600; }
+.button.danger { color: #a43d38; border-color: #e8c9c6; background: #fffafa; }
+.button.danger:hover { background: #fff2f1; }
+.device-list-page { display: grid !important; gap: 16px; }
+.device-title p { max-width: 680px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.details div { gap: 24px; }
+.details dd { max-width: 70%; text-align: right; overflow-wrap: anywhere; }
+.device-detail-footer { display: flex; justify-content: flex-end; padding-top: 18px; }
+.empty-detail { display: grid; place-items: center; align-content: center; min-height: 430px; color: var(--muted); text-align: center; }
+.empty-detail h2 { margin: 16px 0 6px; color: var(--text); font-size: 18px; }
+.empty-detail p { margin: 0; font-size: 11px; }
+.empty-table { display: table-cell !important; color: var(--muted); text-align: center; }
+.setting-row select:disabled { opacity: .65; }
+.setting-row :is(input, select, button) { font-family: inherit; }
+.number-input, .setting-row select { font-size: 12px; font-variant-numeric: tabular-nums; }
+.setting-row.is-disabled { opacity: .7; }
+.setting-row.is-disabled .switch { cursor: wait; }
+.dialog-card input { width: 100%; }
+.dialog-card fieldset input { width: auto; min-height: auto; }
+.confirm-card { width: min(420px, calc(100vw - 32px)); }
+.dialog-copy { margin: 2px 0 6px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+::selection { color: white; background: var(--accent); }
+* { scrollbar-width: thin; scrollbar-color: #c5c5c1 transparent; }

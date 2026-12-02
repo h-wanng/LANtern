@@ -1,0 +1,13 @@
+{
+  "name": "lantern-media-share",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "build": "pnpm --dir apps/desktop build",
+    "desktop:dev": "pnpm --dir apps/desktop tauri dev",
+    "desktop:build": "pnpm --dir apps/desktop tauri build",
+    "rust:test": "cargo test --workspace",
+    "tv:build": "cd apps/tv-android && ./gradlew assembleDebug"
+  }
+}
+

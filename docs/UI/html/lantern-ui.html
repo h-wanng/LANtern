@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>LANtern UI</title>
+  <link rel="stylesheet" href="./lantern-ui.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 6v6h-6M4 18v-6h6"/><path d="M18.5 9A7 7 0 0 0 6.2 6.2L4 8m2 7a7 7 0 0 0 11.8 2.8L20 16"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M17 8h4M3 16h4M17 16h4"/></symbol>
+    <symbol id="i-series" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="m9 2 3 3 3-3M10 10l5 3-5 3Z"/></symbol>
+    <symbol id="i-subtitles" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 13h5M6 16h8M14 13h4M17 16h1"/></symbol>
+    <symbol id="i-display" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.9-8.6a5.5 5.5 0 0 0-.1-7.8Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  </svg>
+
+  <header class="prototype-bar">
+    <strong>LANtern</strong>
+    <div class="view-switcher" role="group" aria-label="选择界面">
+      <button class="view-option active" type="button" data-view="pc" aria-pressed="true">PC</button>
+      <button class="view-option" type="button" data-view="tv" aria-pressed="false">TV</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="prototype-view active" id="pc-view" aria-label="LANtern PC">
+      <div class="pc-shell">
+        <aside class="pc-sidebar">
+          <div class="app-brand">
+            <img src="../../../apps/desktop/src-tauri/icons/icon.svg" alt="">
+            <strong>LANtern</strong>
+          </div>
+          <nav class="pc-nav" aria-label="PC 主导航">
+            <button class="pc-nav-item active" type="button" data-pc-page="overview"><svg><use href="#i-home"/></svg>总览</button>
+            <button class="pc-nav-item" type="button" data-pc-page="library"><svg><use href="#i-folder"/></svg>媒体库</button>
+            <button class="pc-nav-item" type="button" data-pc-page="devices"><svg><use href="#i-tv"/></svg>设备</button>
+            <button class="pc-nav-item" type="button" data-pc-page="settings"><svg><use href="#i-settings"/></svg>设置</button>
+            <button class="pc-nav-item" type="button" data-pc-page="logs"><svg><use href="#i-file"/></svg>日志</button>
+          </nav>
+          <div class="service-state"><i></i><span>服务正常</span></div>
+        </aside>
+
+        <div class="pc-main">
+          <header class="pc-header">
+            <h1 id="pc-title">总览</h1>
+            <div class="pc-header-actions">
+              <button class="button secondary" type="button" data-pc-header-action="overview" data-action="scan"><svg><use href="#i-refresh"/></svg>扫描</button>
+              <button class="button primary" type="button" data-pc-header-action="library" data-action="open-folder-dialog" hidden><svg><use href="#i-plus"/></svg>添加目录</button>
+              <button class="button secondary" type="button" data-pc-header-action="devices" hidden><svg><use href="#i-refresh"/></svg>发现设备</button>
+              <button class="button primary" type="button" data-pc-header-action="settings" data-action="save-settings" hidden>保存</button>
+              <button class="button secondary" type="button" data-pc-header-action="logs" hidden>导出</button>
+            </div>
+          </header>
+
+          <div class="pc-content">
+            <section class="pc-page active" data-pc-panel="overview">
+              <section class="status-summary">
+                <div class="status-main">
+                  <span class="status-dot"></span>
+                  <div><h2>媒体服务正常</h2><p>192.168.1.24:9988 · 局域网可访问</p></div>
+                </div>
+                <dl>
+                  <div><dt>运行时间</dt><dd>18 <small>天</small></dd></div>
+                  <div><dt>媒体项目</dt><dd>186</dd></div>
+                  <div><dt>在线设备</dt><dd>1</dd></div>
+                  <div><dt>当前带宽</dt><dd>32 <small>Mbps</small></dd></div>
+                </dl>
+              </section>
+
+              <div class="overview-grid">
+                <section class="panel library-panel">
+                  <div class="section-header"><div><h2>媒体库</h2><p>2 个目录 · 今天 20:42 已扫描</p></div><button class="text-button" type="button" data-action="open-folder-dialog"><svg><use href="#i-plus"/></svg>添加目录</button></div>
+                  <button class="list-row rich" type="button" data-pc-jump="library">
+                    <span class="row-icon"><svg><use href="#i-film"/></svg></span>
+                    <span><strong>电影</strong><small>/Volumes/Media/Movies</small></span>
+                    <span class="row-detail"><strong>128</strong><small>部影片</small></span>
+                    <span class="synced"><svg><use href="#i-check"/></svg>已同步</span>
+                    <svg class="chevron"><use href="#i-chevron"/></svg>
+                  </button>
+                  <button class="list-row rich" type="button" data-pc-jump="library">
+                    <span class="row-icon purple"><svg><use href="#i-series"/></svg></span>
+                    <span><strong>剧集</strong><small>/Volumes/Media/Shows</small></span>
+                    <span class="row-detail"><strong>58</strong><small>个剧集</small></span>
+                    <span class="synced"><svg><use href="#i-check"/></svg>已同步</span>
+                    <svg class="chevron"><use href="#i-chevron"/></svg>
+                  </button>
+                  <div class="panel-action"><button class="button secondary" type="button" data-action="scan"><svg><use href="#i-refresh"/></svg>重新扫描</button><button class="text-button" type="button" data-pc-jump="library">管理媒体库</button></div>
+                </section>
+
+                <section class="panel device-panel">
+                  <div class="section-header"><div><h2>设备</h2><p>1 台在线</p></div><button class="text-button" type="button" data-pc-jump="devices">管理</button></div>
+                  <button class="device-row" type="button" data-pc-jump="devices">
+                    <span class="device-icon large"><svg><use href="#i-tv"/></svg></span>
+                    <span><strong>客厅电视</strong><small>Android TV · 192.168.1.36</small></span>
+                    <span class="online">在线</span>
+                  </button>
+                  <div class="capability-chips"><span>4K HEVC</span><span>HDR10</span><span>Dolby</span></div>
+                  <div class="session-row"><span>当前播放</span><strong>无活动播放</strong></div>
+                </section>
+              </div>
+
+              <section class="activity-panel">
+                <div class="section-header"><h2>最近活动</h2><button class="text-button" type="button" data-pc-jump="logs">全部日志</button></div>
+                <div class="activity-row"><span class="activity-icon success"><svg><use href="#i-check"/></svg></span><div><strong>媒体库扫描完成</strong><small>新增 3 个文件，更新 12 个媒体信息</small></div><time>20:42</time></div>
+                <div class="activity-row"><span class="activity-icon"><svg><use href="#i-tv"/></svg></span><div><strong>客厅电视已连接</strong><small>Direct Play · HEVC · 4K</small></div><time>20:36</time></div>
+              </section>
+            </section>
+
+            <section class="pc-page" data-pc-panel="library">
+              <section class="table-panel">
+                <div class="search"><svg><use href="#i-search"/></svg><input aria-label="搜索媒体库" placeholder="搜索"></div>
+                <table>
+                  <thead><tr><th>目录</th><th>类型</th><th>项目</th><th>状态</th><th></th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>电影</strong><small>/Volumes/Media/Movies</small></td><td>电影</td><td>128</td><td><span class="synced"><svg><use href="#i-check"/></svg>已同步</span></td><td><button class="icon-button" aria-label="电影目录操作"><svg><use href="#i-more"/></svg></button></td></tr>
+                    <tr><td><strong>剧集</strong><small>/Volumes/Media/Shows</small></td><td>剧集</td><td>58</td><td><span class="synced"><svg><use href="#i-check"/></svg>已同步</span></td><td><button class="icon-button" aria-label="剧集目录操作"><svg><use href="#i-more"/></svg></button></td></tr>
+                  </tbody>
+                </table>
+              </section>
+            </section>
+
+            <section class="pc-page" data-pc-panel="devices">
+              <section class="device-detail">
+                <div class="device-title"><span class="device-icon large"><svg><use href="#i-tv"/></svg></span><div><h2>客厅电视</h2><p>SONY BRAVIA 4K VH2 · 192.168.1.36</p></div><span class="online">在线</span></div>
+                <dl class="details">
+                  <div><dt>视频</dt><dd>H.264 · HEVC · AV1</dd></div>
+                  <div><dt>音频</dt><dd>AAC · AC3 · EAC3</dd></div>
+                  <div><dt>分辨率</dt><dd>4K · 60fps</dd></div>
+                  <div><dt>动态范围</dt><dd>HDR10 · HLG</dd></div>
+                </dl>
+              </section>
+            </section>
+
+            <section class="pc-page" data-pc-panel="settings">
+              <div class="settings-layout">
+                <nav class="settings-nav" aria-label="设置分类">
+                  <button class="active" type="button" data-settings-tab="general">基础设置</button>
+                  <button type="button" data-settings-tab="service">服务与网络</button>
+                  <button type="button" data-settings-tab="playback">播放与转码</button>
+                  <button type="button" data-settings-tab="advanced">高级设置</button>
+                </nav>
+                <section class="settings-panel">
+                  <div class="settings-group active" data-settings-panel="general">
+                    <header><h3>基础设置</h3><p>应用启动和窗口行为</p></header>
+                    <label class="setting-row"><span><strong>开机启动</strong><small>登录系统后启动媒体服务</small></span><span class="switch"><input type="checkbox" checked><i></i></span></label>
+                    <label class="setting-row"><span><strong>显示系统托盘图标</strong><small>从托盘快速打开或退出</small></span><span class="switch"><input type="checkbox" checked><i></i></span></label>
+                    <label class="setting-row"><span><strong>关闭窗口后继续运行</strong><small>关闭主窗口时保留后台服务</small></span><span class="switch"><input type="checkbox" checked><i></i></span></label>
+                    <label class="setting-row"><span><strong>自动检查更新</strong><small>有新版本时在应用内提示</small></span><span class="switch"><input type="checkbox" checked><i></i></span></label>
+                  </div>
+                  <div class="settings-group" data-settings-panel="service">
+                    <header><h3>服务与网络</h3><p>局域网访问和设备发现</p></header>
+                    <label class="setting-row"><span><strong>服务端口</strong><small>电视端通过此端口连接</small></span><input class="number-input" type="number" value="9988"></label>
+                    <label class="setting-row"><span><strong>监听地址</strong><small>允许所有局域网地址访问</small></span><select><option>0.0.0.0</option><option>127.0.0.1</option></select></label>
+                    <label class="setting-row"><span><strong>设备自动发现</strong><small>允许电视自动发现此服务器</small></span><span class="switch"><input type="checkbox" checked><i></i></span></label>
+                    <label class="setting-row"><span><strong>服务自动启动</strong><small>打开 LANtern 时启动服务</small></span><span class="switch"><input type="checkbox" checked><i></i></span></label>
+                  </div>
+                  <div class="settings-group" data-settings-panel="playback">
+                    <header><h3>播放与转码</h3><p>选择播放策略和临时文件位置</p></header>
+                    <label class="setting-row"><span><strong>优先直接播放</strong><small>设备支持时不进行转码</small></span><span class="switch"><input type="checkbox" checked><i></i></span></label>
+                    <label class="setting-row"><span><strong>自动转码</strong><small>格式不兼容时自动转换</small></span><span class="switch"><input type="checkbox" checked><i></i></span></label>
+                    <label class="setting-row"><span><strong>转码质量</strong><small>平衡画质和服务器性能</small></span><select><option>自动</option><option>高质量</option><option>节省带宽</option></select></label>
+                    <label class="setting-row"><span><strong>临时目录</strong><small>/Users/shared/LANtern/Transcodes</small></span><button class="button secondary" type="button">更改</button></label>
+                  </div>
+                  <div class="settings-group" data-settings-panel="advanced">
+                    <header><h3>高级设置</h3><p>日志、缓存和诊断</p></header>
+                    <label class="setting-row"><span><strong>日志级别</strong><small>仅在排查问题时使用详细日志</small></span><select><option>信息</option><option>详细</option><option>错误</option></select></label>
+                    <label class="setting-row"><span><strong>缓存目录</strong><small>/Users/shared/LANtern/Cache</small></span><button class="button secondary" type="button">更改</button></label>
+                    <label class="setting-row"><span><strong>自动清理缓存</strong><small>每周清理未使用的临时文件</small></span><span class="switch"><input type="checkbox" checked><i></i></span></label>
+                    <label class="setting-row"><span><strong>诊断信息</strong><small>导出配置、日志和设备能力</small></span><button class="button secondary" type="button">导出</button></label>
+                  </div>
+                </section>
+              </div>
+            </section>
+
+            <section class="pc-page" data-pc-panel="logs">
+              <section class="logs">
+                <p><time>20:42:18</time><span>扫描完成：新增 3，更新 12。</span></p>
+                <p><time>20:41:57</time><span>开始扫描 /Volumes/Media/Movies。</span></p>
+                <p><time>20:36:09</time><span>客厅电视已连接。</span></p>
+                <p><time>20:02:01</time><span>服务已启动，端口 9988。</span></p>
+              </section>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="prototype-view" id="tv-view" aria-label="LANtern TV">
+      <div class="tv-shell">
+        <aside class="tv-sidebar">
+          <div class="tv-brand"><img src="../../../apps/desktop/src-tauri/icons/icon.svg" alt=""><strong>LANtern</strong></div>
+          <nav class="tv-nav" aria-label="TV 主导航">
+            <button class="tv-nav-item active tv-focusable" type="button" data-tv-page="home"><svg><use href="#i-home"/></svg>首页</button>
+            <button class="tv-nav-item tv-focusable" type="button" data-tv-page="movies"><svg><use href="#i-film"/></svg>电影</button>
+            <button class="tv-nav-item tv-focusable" type="button" data-tv-page="series"><svg><use href="#i-series"/></svg>剧集</button>
+            <button class="tv-nav-item tv-focusable" type="button" data-tv-page="favorites"><svg><use href="#i-heart"/></svg>收藏</button>
+            <button class="tv-nav-item tv-focusable" type="button" data-tv-page="history"><svg><use href="#i-clock"/></svg>历史</button>
+            <button class="tv-nav-item tv-focusable" type="button" data-tv-page="tv-settings"><svg><use href="#i-settings"/></svg>设置</button>
+          </nav>
+          <div class="tv-server"><i></i><span data-tv-server-label>书房 Mac Studio</span><time id="tv-time">20:15</time></div>
+        </aside>
+
+        <div class="tv-main">
+          <header class="tv-header">
+            <span id="tv-section-label">首页</span>
+          </header>
+
+          <section class="tv-page tv-home active" data-tv-panel="home">
+            <section class="tv-hero" data-connected-content>
+              <div class="hero-copy">
+                <h1>群星之外</h1>
+                <div class="meta"><span>PG-13</span><span>2 小时 49 分</span><span class="rating">★ 8.8</span><span>4K HDR</span></div>
+                <p>一支探索队穿越未知边界，为人类寻找新的家园。</p>
+                <div class="hero-progress"><i></i></div>
+                <div class="hero-actions"><button class="tv-button primary tv-focusable" type="button" data-action="tv-play"><svg><use href="#i-play"/></svg>继续播放</button><button class="tv-button info tv-focusable" type="button" aria-label="影片详情"><svg><use href="#i-info"/></svg></button></div>
+              </div>
+              <div class="carousel-dots" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i></div>
+            </section>
+
+            <section class="tv-row continue-row" data-connected-content>
+              <div class="tv-section-heading"><h2>继续观看</h2><button class="tv-text-button tv-focusable" type="button" data-tv-page="history">全部 <svg><use href="#i-chevron"/></svg></button></div>
+              <div class="poster-row">
+                <button class="poster art-space tv-focusable" type="button" data-title="群星之外"><span><strong>群星之外</strong><small>还剩 48 分钟</small></span><i style="--progress:68%"></i></button>
+                <button class="poster art-desert tv-focusable" type="button" data-title="赤色边境"><span><strong>赤色边境</strong><small>第 2 集</small></span><i style="--progress:32%"></i></button>
+                <button class="poster art-city tv-focusable" type="button" data-title="霓虹追踪"><span><strong>霓虹追踪</strong><small>还剩 21 分钟</small></span><i style="--progress:81%"></i></button>
+                <button class="poster art-sea tv-focusable" type="button" data-title="深海来信"><span><strong>深海来信</strong><small>第 6 集</small></span><i style="--progress:45%"></i></button>
+                <button class="poster art-mountain tv-focusable" type="button" data-title="北境回声"><span><strong>北境回声</strong><small>还剩 1 小时</small></span><i style="--progress:14%"></i></button>
+              </div>
+            </section>
+
+            <section class="tv-row latest-row" data-connected-content>
+              <div class="tv-section-heading"><h2>最近添加</h2><button class="tv-text-button tv-focusable" type="button" data-tv-page="movies">全部 <svg><use href="#i-chevron"/></svg></button></div>
+              <div class="poster-row">
+                <button class="poster art-gold tv-focusable" type="button" data-title="日落剧场"><span><strong>日落剧场</strong><small>2024 · 喜剧</small></span></button>
+                <button class="poster art-sea tv-focusable" type="button" data-title="蓝色边界"><span><strong>蓝色边界</strong><small>2023 · 剧情</small></span></button>
+                <button class="poster art-mountain tv-focusable" type="button" data-title="无人山谷"><span><strong>无人山谷</strong><small>2024 · 纪录</small></span></button>
+                <button class="poster art-city tv-focusable" type="button" data-title="零点城市"><span><strong>零点城市</strong><small>2022 · 动作</small></span></button>
+                <button class="poster art-desert tv-focusable" type="button" data-title="荒原来客"><span><strong>荒原来客</strong><small>2024 · 悬疑</small></span></button>
+              </div>
+            </section>
+
+            <section class="tv-disconnected-home">
+              <button class="tv-add-connection-card tv-focusable" type="button" data-tv-page="connection">
+                <span class="tv-add-connection-icon"><svg><use href="#i-plus"/></svg></span>
+                <strong>添加连接</strong>
+                <small>连接运行 LANtern 的电脑</small>
+              </button>
+            </section>
+          </section>
+
+          <section class="tv-page" data-tv-panel="catalog">
+            <div class="catalog-heading"><h1 id="catalog-title">电影</h1><p id="catalog-count">128 部</p></div>
+            <div class="catalog-grid" data-connected-content>
+              <button class="catalog-card art-space tv-focusable" type="button"><span><strong>群星之外</strong><small>2024 · 科幻</small></span></button>
+              <button class="catalog-card art-desert tv-focusable" type="button"><span><strong>赤色边境</strong><small>2023 · 剧情</small></span></button>
+              <button class="catalog-card art-city tv-focusable" type="button"><span><strong>霓虹追踪</strong><small>2024 · 动作</small></span></button>
+              <button class="catalog-card art-sea tv-focusable" type="button"><span><strong>深海来信</strong><small>2022 · 悬疑</small></span></button>
+              <button class="catalog-card art-mountain tv-focusable" type="button"><span><strong>北境回声</strong><small>2024 · 纪录</small></span></button>
+              <button class="catalog-card art-gold tv-focusable" type="button"><span><strong>日落剧场</strong><small>2021 · 喜剧</small></span></button>
+            </div>
+            <section class="tv-library-empty">
+              <button class="tv-add-connection-card compact tv-focusable" type="button" data-tv-page="connection">
+                <span class="tv-add-connection-icon"><svg><use href="#i-plus"/></svg></span>
+                <strong>添加连接</strong>
+                <small>连接后在这里浏览媒体库</small>
+              </button>
+            </section>
+          </section>
+
+          <section class="tv-page" data-tv-panel="tv-settings">
+            <div class="catalog-heading settings-heading"><h1>设置</h1><p>客厅电视</p></div>
+            <div class="tv-settings-layout">
+              <aside class="tv-settings-nav" aria-label="设置分类">
+                <div class="tv-settings-device connected-device" data-connected-content>
+                  <span class="device-icon large"><svg><use href="#i-tv"/></svg></span>
+                  <span><strong>书房 Mac Studio</strong><small>局域网 · 32 ms</small></span>
+                  <i aria-label="已连接"></i>
+                </div>
+                <div class="tv-settings-device disconnected-device">
+                  <span class="device-icon large"><svg><use href="#i-tv"/></svg></span>
+                  <span><strong>尚未连接</strong><small>媒体库仍可浏览</small></span>
+                  <i aria-label="未连接"></i>
+                </div>
+                <nav>
+                  <button class="tv-setting-category active tv-focusable" type="button" data-tv-setting-category="playback"><svg><use href="#i-play"/></svg><span>播放</span><em>质量与连续播放</em></button>
+                  <button class="tv-setting-category tv-focusable" type="button" data-tv-setting-category="subtitles"><svg><use href="#i-subtitles"/></svg><span>字幕</span><em>语言与样式</em></button>
+                  <button class="tv-setting-category tv-focusable" type="button" data-tv-setting-category="display"><svg><use href="#i-display"/></svg><span>显示</span><em>界面与动效</em></button>
+                  <button class="tv-setting-category tv-focusable" type="button" data-tv-setting-category="server"><svg><use href="#i-tv"/></svg><span>服务器</span><em>连接与设备</em></button>
+                </nav>
+              </aside>
+
+              <div class="tv-settings-content">
+                <section class="tv-settings-panel active" data-tv-setting-panel="playback">
+                  <div class="tv-settings-panel-heading"><h2>播放</h2><p>根据电视和网络自动选择最佳格式。</p></div>
+                  <div class="tv-settings-group">
+                    <button class="tv-setting-row tv-focusable" type="button" data-setting-title="播放质量"><span><strong>播放质量</strong><small>优先直接播放</small></span><em>自动</em><svg><use href="#i-chevron"/></svg></button>
+                    <button class="tv-setting-row tv-focusable" type="button" data-setting-title="最高码率"><span><strong>最高码率</strong><small>仅在需要转码时限制</small></span><em>60 Mbps</em><svg><use href="#i-chevron"/></svg></button>
+                    <button class="tv-setting-row tv-focusable" type="button" data-setting-title="自动播放下一集"><span><strong>自动播放下一集</strong><small>片尾结束后继续</small></span><em>开启</em><svg><use href="#i-chevron"/></svg></button>
+                    <button class="tv-setting-row tv-focusable" type="button" data-setting-title="跳过片头"><span><strong>跳过片头</strong><small>检测到片头时显示操作</small></span><em>询问</em><svg><use href="#i-chevron"/></svg></button>
+                  </div>
+                </section>
+
+                <section class="tv-settings-panel" data-tv-setting-panel="subtitles">
+                  <div class="tv-settings-panel-heading"><h2>字幕</h2><p>统一字幕语言和电视端显示效果。</p></div>
+                  <div class="tv-settings-group">
+                    <button class="tv-setting-row tv-focusable" type="button" data-setting-title="首选语言"><span><strong>首选语言</strong><small>优先匹配媒体字幕</small></span><em>简体中文</em><svg><use href="#i-chevron"/></svg></button>
+                    <button class="tv-setting-row tv-focusable" type="button" data-setting-title="自动启用"><span><strong>自动启用</strong><small>外语音轨和强制字幕</small></span><em>智能</em><svg><use href="#i-chevron"/></svg></button>
+                    <button class="tv-setting-row tv-focusable" type="button" data-setting-title="字幕大小"><span><strong>字幕大小</strong><small>适合客厅观看距离</small></span><em>中</em><svg><use href="#i-chevron"/></svg></button>
+                    <button class="tv-setting-row tv-focusable" type="button" data-setting-title="字幕样式"><span><strong>字幕样式</strong><small>白色文字与柔和阴影</small></span><em>默认</em><svg><use href="#i-chevron"/></svg></button>
+                  </div>
+                </section>
+
+                <section class="tv-settings-panel" data-tv-setting-panel="display">
+                  <div class="tv-settings-panel-heading"><h2>显示</h2><p>控制界面密度、背景和动效。</p></div>
+                  <div class="tv-settings-group">
+                    <button class="tv-setting-row tv-focusable" type="button" data-setting-title="界面缩放"><span><strong>界面缩放</strong><small>适配电视分辨率</small></span><em>自动</em><svg><use href="#i-chevron"/></svg></button>
+                    <button class="tv-setting-row tv-focusable" type="button" data-setting-title="背景亮度"><span><strong>背景亮度</strong><small>保持标题和控制清晰</small></span><em>80%</em><svg><use href="#i-chevron"/></svg></button>
+                    <button class="tv-setting-row tv-focusable" type="button" data-setting-title="减少动态效果"><span><strong>减少动态效果</strong><small>降低缩放和转场幅度</small></span><em>关闭</em><svg><use href="#i-chevron"/></svg></button>
+                    <button class="tv-setting-row tv-focusable" type="button" data-setting-title="时间格式"><span><strong>时间格式</strong><small>顶部状态栏</small></span><em>24 小时</em><svg><use href="#i-chevron"/></svg></button>
+                  </div>
+                </section>
+
+                <section class="tv-settings-panel" data-tv-setting-panel="server">
+                  <div class="tv-settings-panel-heading"><h2>服务器</h2><p>当前电视与 LANtern 服务的连接信息。</p></div>
+                  <div class="tv-settings-group" data-connected-content>
+                    <button class="tv-setting-row tv-focusable" type="button" data-setting-title="服务器地址"><span><strong>服务器地址</strong><small>书房 Mac Studio</small></span><em>192.168.1.24:9988</em><svg><use href="#i-chevron"/></svg></button>
+                    <button class="tv-setting-row tv-focusable" type="button" data-setting-title="连接状态"><span><strong>连接状态</strong><small>最近检测：刚刚</small></span><em class="setting-online">已连接</em><svg><use href="#i-chevron"/></svg></button>
+                    <button class="tv-setting-row tv-focusable" type="button" data-setting-title="设备名称"><span><strong>设备名称</strong><small>服务器中的识别名称</small></span><em>客厅电视</em><svg><use href="#i-chevron"/></svg></button>
+                    <button class="tv-setting-row tv-focusable" type="button" data-setting-title="播放能力"><span><strong>播放能力</strong><small>HEVC · HDR10 · Dolby</small></span><em>查看</em><svg><use href="#i-chevron"/></svg></button>
+                  </div>
+                  <div class="tv-settings-group tv-connection-setting">
+                    <button class="tv-setting-row add-server-row tv-focusable" type="button" data-tv-page="connection"><span class="row-plus"><svg><use href="#i-plus"/></svg></span><span><strong data-add-server-label>添加其他服务器</strong><small>自动发现或手动输入地址</small></span><svg><use href="#i-chevron"/></svg></button>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </section>
+
+          <section class="tv-page" data-tv-panel="connection">
+            <div class="catalog-heading connection-heading"><h1>添加连接</h1><p>选择服务器或输入地址</p></div>
+            <div class="tv-connection-layout">
+              <section class="tv-connection-panel discovered-panel">
+                <div class="tv-connection-panel-heading"><h2>附近的服务器</h2><p>同一局域网内自动发现</p></div>
+                <button class="tv-discovered-server tv-focusable" type="button" data-action="connect-server">
+                  <span class="device-icon large"><svg><use href="#i-tv"/></svg></span>
+                  <span><strong>书房 Mac Studio</strong><small>192.168.1.24:9988 · 32 ms</small></span>
+                  <em>连接</em>
+                  <svg><use href="#i-chevron"/></svg>
+                </button>
+              </section>
+              <section class="tv-connection-panel manual-panel">
+                <div class="tv-connection-panel-heading"><h2>手动连接</h2><p>输入 LANtern 服务地址</p></div>
+                <label for="tv-server-address">服务器地址</label>
+                <div class="tv-address-row">
+                  <input class="tv-focusable" id="tv-server-address" type="url" value="http://192.168.1.24:9988" spellcheck="false">
+                  <button class="tv-button primary tv-focusable" type="button" data-action="connect-server">连接</button>
+                </div>
+              </section>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="folder-dialog">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-heading"><h2>添加媒体目录</h2><button class="icon-button" value="cancel" aria-label="关闭">×</button></div>
+      <label>名称<input id="folder-name" value="纪录片"></label>
+      <label>路径<div class="path-input"><input value="/Volumes/Media/Documentaries"><button type="button">选择</button></div></label>
+      <fieldset><legend>类型</legend><label><input type="radio" name="media-type" checked>电影</label><label><input type="radio" name="media-type">剧集</label></fieldset>
+      <div class="dialog-actions"><button class="button secondary" value="cancel">取消</button><button class="button primary" value="default" data-action="add-folder">添加并扫描</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg><use href="#i-check"/></svg><span>已完成</span></div>
+  <script src="./lantern-ui.js"></script>
+</body>
+</html>
