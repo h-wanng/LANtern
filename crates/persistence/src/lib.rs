@@ -7,6 +7,9 @@ use rusqlite::{params, Connection, OptionalExtension};
 use sha2::{Digest, Sha256};
 use std::path::Path;
 
+pub type PairedDeviceRecord = (String, String, i64, i64);
+pub type RevokedDeviceRecord = (String, String, i64, i64, i64);
+
 pub struct Database {
     connection: Connection,
 }
@@ -215,7 +218,7 @@ impl Database {
             .is_some())
     }
 
-    pub fn revoked_devices(&self) -> Result<Vec<(String, String, i64, i64, i64)>> {
+    pub fn revoked_devices(&self) -> Result<Vec<RevokedDeviceRecord>> {
         let mut statement = self.connection.prepare(
             "SELECT device_id, name, created_at_ms, last_online_at_ms, revoked_at_ms
              FROM revoked_device ORDER BY revoked_at_ms DESC",
@@ -233,7 +236,7 @@ impl Database {
             .map_err(Into::into)
     }
 
-    pub fn paired_devices(&self) -> Result<Vec<(String, String, i64, i64)>> {
+    pub fn paired_devices(&self) -> Result<Vec<PairedDeviceRecord>> {
         let mut statement = self.connection.prepare(
             "SELECT device_id, name, created_at_ms, last_online_at_ms
              FROM paired_device

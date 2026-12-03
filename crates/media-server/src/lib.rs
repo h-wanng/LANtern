@@ -18,7 +18,7 @@ use axum::{
 use futures_util::StreamExt;
 use media_core::{media_content_type, TranscodeRequest, Transcoder};
 use media_stream::parse_single_range;
-use persistence::Database;
+use persistence::{Database, PairedDeviceRecord, RevokedDeviceRecord};
 use protocol::{
     DeviceCapabilities, MediaInfo, MediaPage, PlaybackEvent, PlaybackMode, PlaybackPlan,
     RegisterDeviceRequest, RegisterDeviceResponse, ResolvePlaybackRequest, ServerInfo, API_VERSION,
@@ -99,7 +99,7 @@ impl AppState {
         self.database.lock().await.set_shared_root(path)
     }
 
-    pub async fn paired_devices(&self) -> Result<Vec<(String, String, i64, i64)>> {
+    pub async fn paired_devices(&self) -> Result<Vec<PairedDeviceRecord>> {
         self.database.lock().await.paired_devices()
     }
 
@@ -111,7 +111,7 @@ impl AppState {
         self.database.lock().await.delete_revoked_device(device_id)
     }
 
-    pub async fn revoked_devices(&self) -> Result<Vec<(String, String, i64, i64, i64)>> {
+    pub async fn revoked_devices(&self) -> Result<Vec<RevokedDeviceRecord>> {
         self.database.lock().await.revoked_devices()
     }
 

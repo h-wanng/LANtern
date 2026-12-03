@@ -29,8 +29,28 @@ git -C "$SOURCE_ROOT/x264" checkout --detach "$X264_REVISION"
 tar -C "$SOURCE_ROOT" -czf "$SOURCE_ARCHIVES/x264-$X264_REVISION.tar.gz" x264
 
 CPU_COUNT="${NUMBER_OF_PROCESSORS:-2}"
+if [[ "${MSYSTEM:-}" != "MINGW64" ]]; then
+  echo "This script must run inside an MSYS2 MINGW64 shell." >&2
+  exit 1
+fi
+
+for tool in gcc g++ ar ranlib nm strings strip windres make nasm pkg-config; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    echo "Required MINGW64 build tool is missing: $tool" >&2
+    exit 1
+  fi
+done
+
+CPU_COUNT="$(nproc 2>/dev/null || echo "$CPU_COUNT")"
 pushd "$SOURCE_ROOT/x264"
-./configure --prefix="$PREFIX" --host=x86_64-w64-mingw32 --cross-prefix=x86_64-w64-mingw32- --enable-static --disable-cli --disable-opencl
+X264_CONFIGURE=(
+  --prefix="$PREFIX"
+  --host=x86_64-w64-mingw32
+  --enable-static
+  --disable-cli
+  --disable-opencl
+)
+./configure "${X264_CONFIGURE[@]}"
 make -j"$CPU_COUNT"
 make install
 popd
@@ -39,6 +59,14 @@ FFMPEG_CONFIGURE=(
   --prefix="$PREFIX"
   --arch=x86_64
   --target-os=mingw32
+  --cc=gcc
+  --cxx=g++
+  --ar=ar
+  --ranlib=ranlib
+  --nm=nm
+  --strip=strip
+  --windres=windres
+  --pkg-config=pkg-config
   --enable-gpl
   --enable-libx264
   --enable-static
@@ -70,6 +98,9 @@ install -m 644 "$SOURCE_ROOT/x264/COPYING" "$RESOURCE_ROOT/licenses/x264-GPLv2.t
   echo "FFmpeg source SHA-256: $FFMPEG_SHA256"
   echo "x264 revision: $X264_REVISION"
   echo "x264 source: https://code.videolan.org/videolan/x264.git"
+  printf "x264 configure:"
+  printf " %q" "${X264_CONFIGURE[@]}"
+  echo
   printf "FFmpeg configure:"
   printf " %q" "${FFMPEG_CONFIGURE[@]}"
   echo
