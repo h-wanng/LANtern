@@ -7,7 +7,10 @@
     "beforeDevCommand": "pnpm dev",
     "beforeBuildCommand": "pnpm build",
     "devUrl": "http://localhost:1420",
-    "frontendDist": "../dist"
+    "frontendDist": "../dist",
+    "windows": {
+      "staticVCRuntime": true
+    }
   },
   "app": {
     "windows": [{ "title": "LANtern Media Share", "width": 1160, "height": 780, "minWidth": 920, "minHeight": 640 }]
@@ -23,6 +26,9 @@
       "icons/icon.ico"
     ],
     "resources": ["resources/ffmpeg/*", "resources/licenses/*"],
+    "windows": {
+      "bundleVCRuntime": true
+    },
     "macOS": { "minimumSystemVersion": "12.0" }
   }
 }
