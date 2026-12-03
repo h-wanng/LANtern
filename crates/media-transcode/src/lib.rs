@@ -127,11 +127,12 @@ impl Transcoder for FfmpegTranscoder {
         let playlist_text = playlist.to_string_lossy().into_owned();
         let cancel = CancellationToken::new();
         let child_cancel = cancel.clone();
-        let mut child = Command::new(&self.ffmpeg)
+        let mut command = Command::new(&self.ffmpeg);
+        command
             .args(Self::arguments(&request, &playlist_text))
-            .kill_on_drop(true)
-            .spawn()
-            .context("failed to start FFmpeg")?;
+            .kill_on_drop(true);
+        hide_console_window(&mut command);
+        let mut child = command.spawn().context("failed to start FFmpeg")?;
         tokio::spawn(async move {
             tokio::select! {
                 _ = child_cancel.cancelled() => {
@@ -169,6 +170,17 @@ impl Transcoder for FfmpegTranscoder {
         Ok(())
     }
 }
+
+#[cfg(windows)]
+fn hide_console_window(command: &mut Command) {
+    use std::os::windows::process::CommandExt;
+
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+    command.as_std_mut().creation_flags(CREATE_NO_WINDOW);
+}
+
+#[cfg(not(windows))]
+fn hide_console_window(_: &mut Command) {}
 
 async fn has_hls_segment(directory: &std::path::Path) -> bool {
     let Ok(mut entries) = tokio::fs::read_dir(directory).await else {

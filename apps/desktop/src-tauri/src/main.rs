@@ -1,3 +1,5 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
 use device_discovery::MdnsRegistration;
 use media_probe::Ffprobe;
 use media_server::{bind_first_available, serve_listener_until, AppState};
@@ -379,7 +381,10 @@ fn validate_media_tool(path: &Path) -> Result<(), Error> {
             format!("required bundled media tool is missing: {}", path.display()),
         ));
     }
-    let output = Command::new(path).arg("-version").output()?;
+    let mut command = Command::new(path);
+    command.arg("-version");
+    hide_console_window(&mut command);
+    let output = command.output()?;
     if !output.status.success() {
         return Err(Error::other(format!(
             "bundled media tool failed validation: {}",
@@ -388,3 +393,14 @@ fn validate_media_tool(path: &Path) -> Result<(), Error> {
     }
     Ok(())
 }
+
+#[cfg(windows)]
+fn hide_console_window(command: &mut Command) {
+    use std::os::windows::process::CommandExt;
+
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+    command.creation_flags(CREATE_NO_WINDOW);
+}
+
+#[cfg(not(windows))]
+fn hide_console_window(_: &mut Command) {}

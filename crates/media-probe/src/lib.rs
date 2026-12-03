@@ -76,7 +76,8 @@ impl MediaProbe for Ffprobe {
             .modified()?
             .duration_since(std::time::UNIX_EPOCH)?
             .as_millis() as i64;
-        let child = Command::new(&self.executable)
+        let mut command = Command::new(&self.executable);
+        command
             .args([
                 "-v",
                 "error",
@@ -85,8 +86,9 @@ impl MediaProbe for Ffprobe {
                 "-of",
                 "json",
             ])
-            .arg(path)
-            .output();
+            .arg(path);
+        hide_console_window(&mut command);
+        let child = command.output();
         let output = timeout(self.timeout, child)
             .await
             .context("ffprobe timed out")??;
@@ -104,6 +106,17 @@ impl MediaProbe for Ffprobe {
         )
     }
 }
+
+#[cfg(windows)]
+fn hide_console_window(command: &mut Command) {
+    use std::os::windows::process::CommandExt;
+
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+    command.as_std_mut().creation_flags(CREATE_NO_WINDOW);
+}
+
+#[cfg(not(windows))]
+fn hide_console_window(_: &mut Command) {}
 
 #[derive(Debug, Deserialize)]
 struct ProbeOutput {
